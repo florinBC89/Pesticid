@@ -24,6 +24,7 @@ sbkey = env.read_text().split('VITE_SUPABASE_ANON_KEY=')[1].split()[0] if env.ex
 phkey = env.read_text().split('VITE_POSTHOG_KEY=')[1].split()[0] if env.exists() and 'VITE_POSTHOG_KEY=' in env.read_text() else ''
 
 header = body.split('<main id="top">')[0]
+sfarsit = re.search(r'data-campaign-end="([^"]+)"', body).group(1)  # aceeași dată de final a campaniei ca pe prima pagină (banda de sus)
 spick = re.search(r'<div class="spick".*?\n</div>\n', body, re.S).group(0)  # selectorul pe tot ecranul (telefon)
 footer = '<footer' + body.split('<footer', 1)[1].split('</footer>')[0] + '</footer>' if '<footer' in body else ''
 
@@ -39,7 +40,7 @@ def antet(prefix):
 
 
 def continut(prefix_assets):
-    return f'''<main id="top">
+    return f'''<main id="top" data-campaign-end="{sfarsit}">
   <section class="hero fp-hero">
     <div class="hero-clip"><div class="hero-bg" data-src="{prefix_assets}assets/hero-camp.webp" data-src-2x="{prefix_assets}assets/hero-camp-2x.webp" data-parallax="0.28" data-parallax-top role="img" aria-label="Câmp cultivat la apus"></div></div>
     <div class="wrap">

@@ -4684,5 +4684,23 @@
   "tip": "js",
   "pl": null,
   "nota": "sintaxă cookie, nu e text vizibil"
+ },
+ {
+  "text": "Crăciunul este aproape! Fă un cadou fermierilor:",
+  "tip": "html",
+  "pl": "Święta tuż-tuż! Zrób prezent rolnikom:",
+  "nota": "[campania de Crăciun]"
+ },
+ {
+  "text": "Crăciunul este aproape!",
+  "tip": "html",
+  "pl": "Święta tuż-tuż!",
+  "nota": "[campania de Crăciun]"
+ },
+ {
+  "text": "Fă un cadou fermierilor!",
+  "tip": "html",
+  "pl": "Zrób prezent rolnikom!",
+  "nota": "[campania de Crăciun]"
  }
 ]
