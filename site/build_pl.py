@@ -14,7 +14,7 @@ TH = {e['text']: e['pl'] for e in D if e['tip'] in ('html', 'atribut') and e.get
 TJ = {e['text']: e['pl'] for e in D if e['tip'] == 'js' and e.get('pl')}
 PAGES = {'index.html': '', 'abonamente/index.html': 'abonamente/', 'termeni/index.html': 'termeni/',
          'confidentialitate/index.html': 'confidentialitate/', 'dezabonare/index.html': 'dezabonare/'}
-JS = ['main.js', 'calc.js', 'search.js', 'report.js', 'abonamente.js', 'antibot.js', 'gads.js', 'analytics.js']
+JS = ['main.js', 'calc.js', 'search.js', 'report.js', 'abonamente.js', 'antibot.js', 'gads.js', 'mpixel.js', 'analytics.js']
 PL_PAGES = {'/': '/pl/', '/abonamente/': '/pl/abonamente/', '/termeni/': '/pl/termeni/', '/confidentialitate/': '/pl/confidentialitate/',
             '/dezabonare/': '/pl/dezabonare/', '/plan-fertilizare/': '/pl/'}
 ATTRS = ('placeholder', 'aria-label', 'title', 'alt', 'data-label')

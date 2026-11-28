@@ -56,8 +56,8 @@
   track.register = function (props) { for (var k in props) common[k] = props[k]; if (ready && window.posthog) window.posthog.register(props); };
   track.state = state;
   track.consent = function (ok) {
-    try { localStorage.setItem('pesticid.consent', ok ? 'yes' : 'no'); if (document.querySelector('meta[name="pesticid-gads"]')) localStorage.setItem('pesticid.consent.ads', ok ? 'yes' : 'no'); } catch (e) {}
-    try { document.dispatchEvent(new Event('pesticid:consent')); } catch (e) {} /* gads.js pornește tagul Google doar după acord */
+    try { localStorage.setItem('pesticid.consent', ok ? 'yes' : 'no'); if (document.querySelector('meta[name="pesticid-gads"]')) localStorage.setItem('pesticid.consent.ads', ok ? 'yes' : 'no'); if (document.querySelector('meta[name="pesticid-mpixel"]')) localStorage.setItem('pesticid.consent.meta', ok ? 'yes' : 'no'); } catch (e) {}
+    try { document.dispatchEvent(new Event('pesticid:consent')); } catch (e) {} /* gads.js / mpixel.js pornesc tagul Google / pixelul Meta doar după acord */
     if (ok && ready && window.posthog) { window.posthog.set_config({ persistence: 'localStorage+cookie' }); if (!intern && Math.random() < 0.1 && window.posthog.startSessionRecording) window.posthog.startSessionRecording(); }
   };
   track.distinctId = function () { return ready && window.posthog ? window.posthog.get_distinct_id() : null; };
@@ -95,8 +95,8 @@
           window.posthog.register(common);
           ready = true;
           queue.forEach(function (q) { window.posthog.capture(q[0], q[1]); }); queue = [];
-          var adsLipsa = false; try { adsLipsa = !!document.querySelector('meta[name="pesticid-gads"]') && localStorage.getItem('pesticid.consent.ads') == null; } catch (e) {}
-          if (consent == null || adsLipsa) showBanner(); /* cine a acceptat înainte de reclame e întrebat o dată din nou */
+          var adsLipsa = false; try { adsLipsa = (!!document.querySelector('meta[name="pesticid-gads"]') && localStorage.getItem('pesticid.consent.ads') == null) || (!!document.querySelector('meta[name="pesticid-mpixel"]') && localStorage.getItem('pesticid.consent.meta') == null); } catch (e) {}
+          if (consent == null || adsLipsa) showBanner(); /* cine a acceptat înainte de reclame (Google, apoi Meta) e întrebat o dată din nou */
         }
       });
     };
@@ -107,8 +107,8 @@
   /* banner minimal de consimțământ: doar pentru a trece de la memorie la cookie */
   function showBanner() {
     var b = document.createElement('div'); b.className = 'consent'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Cookie-uri');
-    var ads = !!document.querySelector('meta[name="pesticid-gads"]');
-    b.innerHTML = '<p>Folosim statistici anonime ca să îmbunătățim calculatorul. ' + (ads ? 'Accepți cookie-uri ca să te recunoaștem la următoarea vizită și să măsurăm câte înscrieri aduc reclamele Google?' : 'Accepți un cookie ca să te recunoaștem la următoarea vizită?') + '</p><div><button type="button" class="btn sm" data-ok>Accept</button><button type="button" class="btn sm ghost" data-no>Doar necesare</button></div>';
+    var g = !!document.querySelector('meta[name="pesticid-gads"]'), m = !!document.querySelector('meta[name="pesticid-mpixel"]');
+    b.innerHTML = '<p>Folosim statistici anonime ca să îmbunătățim calculatorul. ' + (g && m ? 'Accepți cookie-uri ca să te recunoaștem la următoarea vizită și să măsurăm câte înscrieri aduc reclamele Google și Meta (Facebook, Instagram)?' : g ? 'Accepți cookie-uri ca să te recunoaștem la următoarea vizită și să măsurăm câte înscrieri aduc reclamele Google?' : 'Accepți un cookie ca să te recunoaștem la următoarea vizită?') + '</p><div><button type="button" class="btn sm" data-ok>Accept</button><button type="button" class="btn sm ghost" data-no>Doar necesare</button></div>';
     b.addEventListener('click', function (ev) { if (ev.target.closest('[data-ok]')) { track.consent(true); b.remove(); } else if (ev.target.closest('[data-no]')) { track.consent(false); b.remove(); } });
     document.body.appendChild(b);
   }

@@ -22,6 +22,9 @@ sb = f'<meta name="pesticid-supabase" data-url="https://rpwmfhlmdscjpcrqqmyf.sup
 # Google Ads: ID-ul contului (AW-…) și eticheta conversiei „Rezervare loc”; goale → tagul nu se încarcă deloc
 GADS_ID, GADS_LABEL = 'AW-11117281329', 'Z5vnCLDRyrIdELGAkbUp'
 gads = f'<meta name="pesticid-gads" data-id="{GADS_ID}" data-label="{GADS_LABEL}">' if GADS_ID else ''
+# pixelul Meta (Facebook/Instagram): ID-ul e public; gol → pixelul nu se încarcă deloc
+MPIXEL_ID = '1040470381760574'
+gads += f'\n<meta name="pesticid-mpixel" data-id="{MPIXEL_ID}">' if MPIXEL_ID else ''
 ts = '<meta name="pesticid-turnstile" data-key="0x4AAAAAAF0iO2Yk4JMq4zBE">'
 # previzualizarea (Artifact) nu se poate conecta la Supabase: acolo formularele rămân în mod demonstrativ
 fonts = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">'
@@ -69,6 +72,7 @@ index = f'''<!doctype html>
 <script src="analytics.js"></script>
 <script src="antibot.js"></script>
 <script src="gads.js"></script>
+<script src="mpixel.js"></script>
 <script src="main.js"></script>
 <script src="calc.js"></script>
 <script src="search.js"></script>

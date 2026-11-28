@@ -4,7 +4,7 @@ Rulare: python3 -I site/i18n/extrage.py > site/i18n/texte.json"""
 import json, re, pathlib, html.parser
 root = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ['index.html', 'abonamente/index.html', 'termeni/index.html', 'confidentialitate/index.html', 'dezabonare/index.html']
-JS = ['main.js', 'calc.js', 'search.js', 'report.js', 'abonamente.js', 'antibot.js', 'gads.js', 'analytics.js']
+JS = ['main.js', 'calc.js', 'search.js', 'report.js', 'abonamente.js', 'antibot.js', 'gads.js', 'mpixel.js', 'analytics.js']
 ATTRS = {'placeholder', 'aria-label', 'title', 'alt', 'data-label'}
 META = {'description', 'og:title', 'og:description', 'twitter:title', 'twitter:description', 'og:image:alt'}
 LETTER = re.compile(r'[A-Za-zĂÂÎȘȚăâîșțŞşŢţ]')

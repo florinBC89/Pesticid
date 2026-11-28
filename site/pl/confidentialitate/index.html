@@ -43,7 +43,7 @@
 <main class="lg-main">
 <article class="lg-card">
   <h1>Polityka prywatności</h1>
-  <p class="upd">Ostatnia aktualizacja: 6 listopada 2026</p>
+  <p class="upd">Ostatnia aktualizacja: 28 listopada 2026</p>
 
   <p>Tutaj wyjaśniamy w przystępny sposób, jakie dane zbiera <b>AgroSphere</b>, dlaczego, jak długo je przechowujemy, kto przetwarza je w naszym imieniu i jakie masz prawa. Kalkulator dawek i wyszukiwarka środków działają <b>bez konta i bez podawania nam jakichkolwiek danych osobowych</b>.</p>
 
@@ -95,6 +95,15 @@
     <li><b>Podstawa prawna:</b> twoja zgoda (art. 6 ust. 1 lit. a RODO), którą możesz w każdej chwili wycofać w sekcji <a href="#cookies">Pliki cookie</a>.</li>
   </ul>
 
+  <h3>Pomiar reklam (Meta: Facebook i Instagram)</h3>
+  <ul>
+    <li><b>Tylko jeśli zaakceptujesz</b> pliki cookie: piksel Meta dowiaduje się, że odwiedziłeś serwis, a jeśli zapiszesz się na listę oczekujących – że reklama na Facebooku lub Instagramie przyniosła zapis. Meta może też wykorzystać te dane, aby pokazywać nasze reklamy osobom, którym mogą się przydać.</li>
+    <li>Nie przekazujemy Meta twojego adresu e-mail ani innych danych z formularzy; przekazujemy tylko wizytę i informację, że się zapisałeś.</li>
+    <li><b>Bez twojej zgody</b>, piksel Meta w ogóle się nie wczytuje.</li>
+    <li>W zakresie zbierania i przekazywania tych danych jesteśmy współadministratorami z Meta Platforms Ireland Ltd.; dalej Meta przetwarza je zgodnie ze swoją <a href="https://www.facebook.com/privacy/policy/" rel="noopener">polityką prywatności</a>.</li>
+    <li><b>Podstawa prawna:</b> twoja zgoda (art. 6 ust. 1 lit. a RODO), którą możesz w każdej chwili wycofać w sekcji <a href="#cookies">Pliki cookie</a>.</li>
+  </ul>
+
   <h3>E-maile, które do ciebie wysyłamy</h3>
   <ul>
     <li>Sprawdzamy, czy e-mail został <b>dostarczony</b>, czy został <b>odrzucony</b> i czy <b>kliknięto link</b> w wiadomości, aby wiedzieć, że e-maile docierają i są przydatne.</li>
@@ -113,6 +122,7 @@
     <tr><td>Zgłoszenia problemów (treść)</td><td>Najwyżej 12 miesięcy od rozwiązania.</td></tr>
     <tr><td>Statystyki użytkowania</td><td>Najwyżej 12 miesięcy.</td></tr>
     <tr><td>Pomiar reklam (Google Ads)</td><td>Pliki cookie Google Ads wygasają najpóźniej po 90 dniach; dane w raportach Google Ads są przechowywane zgodnie z polityką Google.</td></tr>
+    <tr><td>Pomiar reklam (Meta)</td><td>Pliki cookie Meta (_fbp, _fbc) wygasają najpóźniej po 90 dniach; dane otrzymane przez Meta są przechowywane zgodnie z polityką Meta.</td></tr>
   </table></div>
 
   <h2 id="furnizori">4. Kto przetwarza dane w naszym imieniu</h2>
@@ -123,6 +133,7 @@
     <tr><td>Resend</td><td>wysyłanie e-maili</td><td>USA</td></tr>
     <tr><td>PostHog</td><td>statystyki użytkowania</td><td>UE (Niemcy)</td></tr>
     <tr><td>Google (Gmail, Google Sheets, Google Fonts, Google Ads)</td><td>odbieranie i porządkowanie zgłoszeń problemów; czcionki serwisu; pomiar zapisów pozyskanych dzięki reklamom (tylko za twoją zgodą)</td><td>UE i USA</td></tr>
+    <tr><td>Meta Platforms Ireland (piksel Meta)</td><td>pomiar zapisów pozyskanych dzięki reklamom na Facebooku i Instagramie (tylko za twoją zgodą)</td><td>UE (Irlandia) i USA</td></tr>
     <tr><td>GitHub (GitHub Pages)</td><td>hosting serwisu</td><td>USA</td></tr>
     <tr><td>Cloudflare (Turnstile)</td><td>weryfikacja antybotowa przy wysyłaniu formularzy</td><td>USA i globalna sieć Cloudflare</td></tr>
   </table></div>
@@ -140,6 +151,7 @@
     <tr><td>pesticid.site.param (pamięć lokalna)</td><td>zapamiętuje ostatnią powierzchnię i ilość wody użyte w kalkulatorze</td><td>po wykonaniu obliczenia</td></tr>
     <tr><td>ph_… (plik cookie i pamięć lokalna PostHog)</td><td>rozpoznawanie urządzenia w statystykach między wizytami</td><td>tylko jeśli klikniesz „Akceptuję”</td></tr>
     <tr><td>_gcl_au, _gcl_aw oraz pliki cookie Google w domenach Google</td><td>powiązanie kliknięcia reklamy Google z zapisem na listę oczekujących (bez reklam spersonalizowanych)</td><td>tylko jeśli klikniesz „Akceptuję”</td></tr>
+    <tr><td>_fbp, _fbc (pliki cookie Meta)</td><td>powiązanie kliknięcia reklamy na Facebooku lub Instagramie z zapisem na listę oczekujących</td><td>tylko jeśli klikniesz „Akceptuję”</td></tr>
   </table></div>
   <p>Swój wybór możesz zmienić w każdej chwili:</p>
   <button class="btn sm ghost" id="lg-reset" type="button">Zmień wybór dotyczący plików cookie</button>
@@ -153,8 +165,8 @@
 </main>
 <script>
 document.getElementById('lg-reset').addEventListener('click', function () {
-  try { localStorage.removeItem('pesticid.consent'); localStorage.removeItem('pesticid.consent.ads'); Object.keys(localStorage).forEach(function (k) { if (/^ph_/.test(k)) localStorage.removeItem(k); }); } catch (e) {}
-  document.cookie.split(';').forEach(function (c) { var n = c.split('=')[0].trim(); if (/^(ph_|_gcl_)/.test(n)) { document.cookie = n + '=; Max-Age=0; path=/'; document.cookie = n + '=; Max-Age=0; path=/; domain=.' + location.hostname.replace(/^www\./, ''); } });
+  try { localStorage.removeItem('pesticid.consent'); localStorage.removeItem('pesticid.consent.ads'); localStorage.removeItem('pesticid.consent.meta'); Object.keys(localStorage).forEach(function (k) { if (/^ph_/.test(k)) localStorage.removeItem(k); }); } catch (e) {}
+  document.cookie.split(';').forEach(function (c) { var n = c.split('=')[0].trim(); if (/^(ph_|_gcl_|_fbp|_fbc)/.test(n)) { document.cookie = n + '=; Max-Age=0; path=/'; document.cookie = n + '=; Max-Age=0; path=/; domain=.' + location.hostname.replace(/^www\./, ''); } });
   document.getElementById('lg-reset-ok').hidden = false;
 });
 </script>
