@@ -35,6 +35,7 @@ jobs:
           cp -r site/termeni site-full/termeni
           cp -r site/plan-fertilizare site-full/plan-fertilizare
           cp -r site/abonamente site-full/abonamente
+          cp -r site/pl site-full/pl   # versiunea poloneză (noindex până la lansare, vezi site/lansare_pl.py)
           mkdir -p public
           if [ -f site/.pauza ]; then
             # PAUZĂ: vizitatorii văd pagina de mentenanță; rămân doar dezabonarea și paginile legale;
